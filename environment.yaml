@@ -1,0 +1,13 @@
+name: environment1
+channels:
+  - defaults
+  - pytorch
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch
+  - pandas
+  - pip:
+      - litellm
+      - qdrant-client
+      - -r requirements.txt 

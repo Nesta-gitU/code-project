@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Engine</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Search Panel -->
+            <div class="col-lg-4 col-md-5 search-panel">
+                <div class="sticky-top p-4">
+                    <h1 class="h3 mb-4"><i class="fas fa-search me-2"></i>Search</h1>
+                    
+                    <form id="searchForm">
+                        <!-- Query Input -->
+                        <div class="mb-3">
+                            <label for="query" class="form-label">Search Query</label>
+                            <input type="text" class="form-control" id="query" required placeholder="Enter your search query...">
+                        </div>
+
+                        <!-- Configuration Options -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="retrievalType" class="form-label">Retrieval Type</label>
+                                <select class="form-select" id="retrievalType">
+                                    <option value="dense">Dense</option>
+                                    <option value="sparse">Sparse</option>
+                                    <option value="image">Image</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="topK" class="form-label">Results Count</label>
+                                <input type="number" class="form-control" id="topK" min="1" max="20" value="5">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="dbName" class="form-label">Database</label>
+                            <input type="text" class="form-control" id="dbName" value="bm25_final_test">
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="translateQuery">
+                                <label class="form-check-label" for="translateQuery">
+                                    Translate query to English
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Filters -->
+                        <hr>
+                        <h5 class="mb-3">Filters</h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-4">
+                                <div class="form-check">
+                                    <input class="form-check-input filter-toggle" type="checkbox" id="filterVegan">
+                                    <label class="form-check-label" for="filterVegan">
+                                        <i class="fas fa-leaf text-success"></i> Vegan
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-check">
+                                    <input class="form-check-input filter-toggle" type="checkbox" id="filterLacFree">
+                                    <label class="form-check-label" for="filterLacFree">
+                                        <i class="fas fa-ban text-warning"></i> Lactose Free
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-check">
+                                    <input class="form-check-input filter-toggle" type="checkbox" id="filterOrganic">
+                                    <label class="form-check-label" for="filterOrganic">
+                                        <i class="fas fa-seedling text-success"></i> Organic
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-4">
+                            <label class="form-label">Price Range</label>
+                            <div class="price-range-container">
+                                <input type="range" class="form-range" id="priceMin" min="0" max="100" value="0">
+                                <input type="range" class="form-range" id="priceMax" min="0" max="100" value="100">
+                                <div class="price-labels d-flex justify-content-between">
+                                    <span>$<span id="priceMinValue">0</span></span>
+                                    <span>$<span id="priceMaxValue">100</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100" id="searchBtn">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="col-lg-8 col-md-7 results-panel">
+                <div class="p-4">
+                    <!-- Search Status -->
+                    <div id="searchStatus" class="mb-4" style="display: none;">
+                        <div class="alert alert-info">
+                            <i class="fas fa-spinner fa-spin me-2"></i>Searching...
+                        </div>
+                    </div>
+
+                    <!-- Search Results Header -->
+                    <div id="resultsHeader" class="mb-4" style="display: none;">
+                        <h2 class="h4">Search Results</h2>
+                        <p class="text-muted">Query: "<span id="displayQuery"></span>"</p>
+                        <p class="text-muted">Found <span id="resultCount"></span> results</p>
+                    </div>
+
+                    <!-- Results Container -->
+                    <div id="resultsContainer" class="row">
+                        <!-- Results will be populated here -->
+                    </div>
+
+                    <!-- No Results -->
+                    <div id="noResults" class="text-center py-5" style="display: none;">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h5>No results found</h5>
+                        <p class="text-muted">Try adjusting your search query or filters</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="alert alert-danger" style="display: none;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <span id="errorText"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>
